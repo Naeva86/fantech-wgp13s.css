@@ -1,0 +1,296 @@
+/* =========================================================
+   Fantech WGP13S (Shooter III) - Custom GamePad Viewer Skin
+   Gunakan di: https://beta.gamepadviewer.com/generate
+   Pilih Skin -> Xbox One / Custom Skin -> Edit CSS URL
+   ========================================================= */
+
+:root {
+  --wgp-body: #1c1e22;
+  --wgp-body-shade: #121417;
+  --wgp-grip: #16181b;
+  --wgp-border: #2e3238;
+  --wgp-accent: #ff6b00;       /* Aksen oranye Shooter III */
+  --wgp-btn-bg: #15171a;
+  --wgp-btn-text: #e6e8eb;
+  --wgp-pressed: #ff6b00;
+  --wgp-dpad-bg: #141619;
+  --wgp-stick-cap: #26292f;
+  --wgp-stick-ring: #383d46;
+  --wgp-led: #ff6b00;
+}
+
+.controller.custom {
+  width: 750px;
+  height: 540px;
+  position: relative;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 540'%3E%3Cdefs%3E%3ClinearGradient id='body' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2323262b'/%3E%3Cstop offset='100%25' stop-color='%2315171a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M195 105 C140 105 95 145 78 215 L45 365 C35 425 55 478 98 488 C135 496 172 465 198 418 C222 375 248 355 295 355 L455 355 C502 355 528 375 552 418 C578 465 615 496 652 488 C695 478 715 425 705 365 L672 215 C655 145 610 105 555 105 C505 105 470 118 375 118 C280 118 245 105 195 105 Z' fill='url(%23body)' stroke='%2332363e' stroke-width='4'/%3E%3Cpath d='M145 255 C120 315 102 375 95 435' stroke='%232a2e35' stroke-width='3' fill='none' stroke-dasharray='4 5' opacity='0.6'/%3E%3Cpath d='M605 255 C630 315 648 375 655 435' stroke='%232a2e35' stroke-width='3' fill='none' stroke-dasharray='4 5' opacity='0.6'/%3E%3Crect x='305' y='132' width='140' height='4' rx='2' fill='%23ff6b00' opacity='0.85'/%3E%3C/svg%3E") no-repeat center center;
+  background-size: contain;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Kondisi controller terputus */
+.custom.disconnected {
+  filter: grayscale(100%) opacity(0.45);
+}
+.custom.disconnected div {
+  display: none;
+}
+
+/* ---------- Triggers (LT / RT) ---------- */
+.custom .triggers {
+  position: absolute;
+  width: 470px;
+  height: 55px;
+  top: 52px;
+  left: 140px;
+}
+.custom .trigger {
+  width: 96px;
+  height: 46px;
+  background: var(--wgp-pressed);
+  border: 2px solid var(--wgp-border);
+  opacity: 0;
+  transition: opacity 0.05s linear;
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.55);
+}
+.custom .trigger.left {
+  float: left;
+  border-radius: 24px 12px 8px 8px;
+}
+.custom .trigger.right {
+  float: right;
+  border-radius: 12px 24px 8px 8px;
+}
+
+/* ---------- Bumpers (LB / RB) ---------- */
+.custom .bumpers {
+  position: absolute;
+  width: 500px;
+  height: 36px;
+  top: 94px;
+  left: 125px;
+}
+.custom .bumper {
+  width: 112px;
+  height: 28px;
+  background: var(--wgp-btn-bg);
+  border: 2px solid var(--wgp-border);
+  border-radius: 14px;
+  opacity: 0.7;
+  transition: all 0.06s ease;
+}
+.custom .bumper.left {
+  float: left;
+  transform: rotate(-10deg);
+}
+.custom .bumper.right {
+  float: right;
+  transform: rotate(10deg);
+}
+.custom .bumper.pressed {
+  opacity: 1;
+  background: var(--wgp-pressed);
+  border-color: #ff9c54;
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.7);
+}
+
+/* ---------- Analog Sticks (LS / RS) ---------- */
+.custom .sticks {
+  position: absolute;
+  width: 340px;
+  height: 170px;
+  top: 175px;
+  left: 175px;
+}
+.custom .stick {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, #3a3f47 0%, var(--wgp-stick-cap) 60%, #14161a 100%);
+  border: 4px solid var(--wgp-stick-ring);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.55), inset 0 2px 4px rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+.custom .stick.left {
+  left: -12px;
+  top: 0;
+}
+.custom .stick.right {
+  left: 266px;
+  top: 86px;
+}
+.custom .stick.pressed {
+  border-color: var(--wgp-pressed);
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.8), inset 0 0 8px rgba(255, 107, 0, 0.5);
+}
+
+/* ---------- D-Pad ---------- */
+.custom .dpad {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  top: 268px;
+  left: 238px;
+  background: radial-gradient(circle, #202328 0%, #121417 75%);
+  border-radius: 50%;
+  border: 2px solid #2b2f36;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.6);
+}
+.custom .face {
+  position: absolute;
+  background: var(--wgp-dpad-bg);
+  border: 1px solid #353a42;
+  transition: all 0.05s ease;
+}
+.custom .face.up,
+.custom .face.down {
+  width: 30px;
+  height: 36px;
+  left: 41px;
+}
+.custom .face.left,
+.custom .face.right {
+  width: 36px;
+  height: 30px;
+  top: 41px;
+}
+.custom .face.up {
+  top: 6px;
+  border-radius: 6px 6px 2px 2px;
+}
+.custom .face.down {
+  bottom: 6px;
+  border-radius: 2px 2px 6px 6px;
+}
+.custom .face.left {
+  left: 6px;
+  border-radius: 6px 2px 2px 6px;
+}
+.custom .face.right {
+  right: 6px;
+  border-radius: 2px 6px 6px 2px;
+}
+.custom .face.pressed {
+  background: var(--wgp-pressed);
+  border-color: #ff9c54;
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.8);
+}
+
+/* ---------- Tombol Aksi (ABXY) ---------- */
+.custom .abxy {
+  position: absolute;
+  width: 146px;
+  height: 146px;
+  top: 158px;
+  left: 472px;
+}
+.custom .button {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2a2e35, var(--wgp-btn-bg) 70%);
+  border: 2px solid var(--wgp-border);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wgp-btn-text);
+  font-weight: 700;
+  font-size: 18px;
+  box-sizing: border-box;
+  transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.05s ease;
+}
+.custom .button.a {
+  bottom: 0;
+  left: 51px;
+}
+.custom .button.a::after { content: "A"; color: #4ade80; }
+
+.custom .button.b {
+  right: 0;
+  top: 51px;
+}
+.custom .button.b::after { content: "B"; color: #f87171; }
+
+.custom .button.x {
+  left: 0;
+  top: 51px;
+}
+.custom .button.x::after { content: "X"; color: #60a5fa; }
+
+.custom .button.y {
+  top: 0;
+  left: 51px;
+}
+.custom .button.y::after { content: "Y"; color: #facc15; }
+
+.custom .button.pressed {
+  transform: scale(0.92);
+  background: var(--wgp-pressed);
+  border-color: #ffab6e;
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.85);
+}
+.custom .button.pressed::after {
+  color: #111316;
+}
+
+/* ---------- Tombol Select / Back & Start ---------- */
+.custom .arrows {
+  position: absolute;
+  width: 152px;
+  height: 36px;
+  top: 196px;
+  left: 299px;
+}
+.custom .back,
+.custom .start {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #14161a;
+  border: 2px solid #353a42;
+  position: absolute;
+  top: 3px;
+  transition: all 0.05s ease;
+}
+.custom .back { left: 10px; }
+.custom .start { right: 10px; }
+.custom .back.pressed,
+.custom .start.pressed {
+  background: var(--wgp-pressed);
+  border-color: #ff9c54;
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.85);
+}
+
+/* ---------- Tombol Home / Meta (Tengah) ---------- */
+.custom .meta {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  top: 150px;
+  left: 351px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a2e35 0%, #14161a 75%);
+  border: 2px solid var(--wgp-led);
+  box-shadow: 0 0 10px rgba(255, 107, 0, 0.45);
+}
+.custom .meta.pressed {
+  background: var(--wgp-led);
+  box-shadow: 0 0 18px rgba(255, 107, 0, 0.95);
+}
+
+/* Indikator Player (P1-P4) */
+.custom .quadrant {
+  position: absolute;
+  top: 256px;
+  left: 355px;
+  width: 40px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--wgp-led);
+  opacity: 0.9;
+  box-shadow: 0 0 8px rgba(255, 107, 0, 0.65);
+}
