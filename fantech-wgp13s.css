@@ -1,300 +1,284 @@
 /* =========================================================
-   Fantech WGP13S (Shooter III) - Retro / Super Maxfit Edition
-   Custom GamePad Viewer Skin (Fixed Position)
+   Fantech WGP13S (Shooter III) - Retro Edition
+   Based on F710 Custom Skin Template (784 x 592)
    ========================================================= */
 
-:root {
-  --wgp-body-top: #d8d5cc;     /* Abu-abu krem retro terang */
-  --wgp-body-bot: #c3bfb4;     /* Abu-abu krem retro hangat */
-  --wgp-grip: #7c7a75;         /* Abu-abu tua untuk aksen grip */
-  --wgp-border: #5a5853;       /* Garis tepi retro */
-  --wgp-accent: #b83232;       /* Aksen merah marun retro */
-  --wgp-btn-bg: #2e2d2b;       /* Dasar tombol gelap */
-  --wgp-btn-text: #f0eee9;
-  --wgp-pressed: #d94141;      /* Warna nyala saat ditekan */
-  --wgp-dpad-bg: #363533;
-  --wgp-stick-cap: #5e5c57;
-  --wgp-stick-ring: #3d3c38;
-  --wgp-led: #d94141;
-}
-
-/* Reset agar tidak terpotong di bagian atas */
 .controller.custom {
-  position: relative !important;
-  top: 0 !important;
-  left: 0 !important;
-  margin: 24px auto 0 !important;
-  transform: none !important;
-  width: 750px !important;
-  height: 540px !important;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 750 540'%3E%3Cdefs%3E%3ClinearGradient id='body' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23dcd9d0'/%3E%3Cstop offset='100%25' stop-color='%23bfbbb0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M195 105 C140 105 95 145 78 215 L45 365 C35 425 55 478 98 488 C135 496 172 465 198 418 C222 375 248 355 295 355 L455 355 C502 355 528 375 552 418 C578 465 615 496 652 488 C695 478 715 425 705 365 L672 215 C655 145 610 105 555 105 C505 105 470 118 375 118 C280 118 245 105 195 105 Z' fill='url(%23body)' stroke='%235a5853' stroke-width='4'/%3E%3Cpath d='M145 255 C120 315 102 375 95 435' stroke='%237c7a75' stroke-width='3' fill='none' stroke-dasharray='4 5' opacity='0.7'/%3E%3Cpath d='M605 255 C630 315 648 375 655 435' stroke='%237c7a75' stroke-width='3' fill='none' stroke-dasharray='4 5' opacity='0.7'/%3E%3Crect x='305' y='132' width='140' height='4' rx='2' fill='%23b83232' opacity='0.9'/%3E%3C/svg%3E") no-repeat center center;
-  background-size: contain;
-  font-family: "Segoe UI", Arial, sans-serif;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 784 592'%3E%3Cdefs%3E%3ClinearGradient id='body' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d7dade'/%3E%3Cstop offset='75%25' stop-color='%23cacdd2'/%3E%3Cstop offset='100%25' stop-color='%23b9bdc2'/%3E%3C/linearGradient%3E%3Cfilter id='glow' x='-40%25' y='-40%25' width='180%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='4' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3C!-- Main Shell --%3E%3Cpath d='M218 76 C158 76 112 106 94 176 L52 346 C38 408 48 482 96 508 C126 524 156 516 178 484 L224 414 C236 396 250 388 272 388 L512 388 C534 388 548 396 560 414 L606 484 C628 516 658 524 688 508 C736 482 746 408 732 346 L690 176 C672 106 626 76 566 76 C508 76 476 82 392 82 C308 82 276 76 218 76 Z' fill='url(%23body)' stroke='%23b0b4ba' stroke-width='2'/%3E%3C!-- Grip accent lines --%3E%3Cpath d='M104 294 L196 382 L248 382' fill='none' stroke='%23c0c4ca' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M680 294 L588 382 L536 382' fill='none' stroke='%23c0c4ca' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C!-- Center Fantech LED emblem --%3E%3Cg filter='url(%23glow)'%3E%3Cpath d='M364 134 L388 134 L388 176 L378 168 L378 148 L368 148 Z M420 134 L396 134 L396 176 L406 168 L406 148 L416 148 Z' fill='%233d4147' stroke='%235efbe5' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/g%3E%3C!-- Decorative lower center pill (Mode/Turbo bar) --%3E%3Crect x='330' y='214' width='124' height='14' rx='7' fill='%235f6368' stroke='%234c5055' stroke-width='2'/%3E%3C/svg%3E") no-repeat center center;
+    background-size: contain;
+    height: 592px;
+    width: 784px;
+    position: relative;
+    margin-left: -392px;
+    margin-top: -296px;
 }
 
-/* Kondisi controller terputus */
 .custom.disconnected {
-  filter: grayscale(100%) opacity(0.45);
+    filter: grayscale(100%) opacity(0.45);
 }
 .custom.disconnected div {
-  display: none;
+    display: none;
 }
 
 /* ---------- Triggers (LT / RT) ---------- */
 .custom .triggers {
-  position: absolute;
-  width: 470px;
-  height: 55px;
-  top: 52px;
-  left: 140px;
+    width: 492px;
+    height: 36px;
+    position: absolute;
+    left: 146px;
+    top: 44px;
 }
 .custom .trigger {
-  width: 96px;
-  height: 46px;
-  background: var(--wgp-pressed);
-  border: 2px solid var(--wgp-border);
-  opacity: 0;
-  transition: opacity 0.05s linear;
-  box-shadow: 0 0 12px rgba(217, 65, 65, 0.55);
+    width: 96px;
+    height: 30px;
+    background: #5efbe5;
+    border-radius: 14px 14px 6px 6px;
+    box-shadow: 0 0 12px rgba(94, 251, 229, 0.75);
+    opacity: 0;
+    transition: opacity 0.05s linear;
 }
 .custom .trigger.left {
-  float: left;
-  border-radius: 24px 12px 8px 8px;
+    float: left;
 }
 .custom .trigger.right {
-  float: right;
-  border-radius: 12px 24px 8px 8px;
+    float: right;
 }
 
 /* ---------- Bumpers (LB / RB) ---------- */
 .custom .bumpers {
-  position: absolute;
-  width: 500px;
-  height: 36px;
-  top: 94px;
-  left: 125px;
+    position: absolute;
+    width: 484px;
+    height: 24px;
+    left: 150px;
+    top: 66px;
 }
 .custom .bumper {
-  width: 112px;
-  height: 28px;
-  background: #4e4c48;
-  border: 2px solid var(--wgp-border);
-  border-radius: 14px;
-  opacity: 0.9;
-  transition: all 0.06s ease;
+    width: 106px;
+    height: 18px;
+    background: #5f6368;
+    border: 2px solid #484c52;
+    border-radius: 12px 12px 4px 4px;
+    opacity: 0.95;
+    transition: all 0.05s ease;
 }
 .custom .bumper.left {
-  float: left;
-  transform: rotate(-10deg);
+    float: left;
+    transform: rotate(-4deg);
 }
 .custom .bumper.right {
-  float: right;
-  transform: rotate(10deg);
+    float: right;
+    transform: rotate(4deg);
 }
 .custom .bumper.pressed {
-  opacity: 1;
-  background: var(--wgp-pressed);
-  border-color: #8f2424;
-  box-shadow: 0 0 12px rgba(217, 65, 65, 0.7);
+    background: #5efbe5;
+    border-color: #2bc4af;
+    box-shadow: 0 0 12px rgba(94, 251, 229, 0.85);
 }
 
-/* ---------- Analog Sticks (LS / RS) ---------- */
-.custom .sticks {
-  position: absolute;
-  width: 340px;
-  height: 170px;
-  top: 175px;
-  left: 175px;
-}
-.custom .stick {
-  position: absolute;
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 30%, #7d7a74 0%, var(--wgp-stick-cap) 60%, #3b3a36 100%);
-  border: 4px solid var(--wgp-stick-ring);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.18);
-  box-sizing: border-box;
-}
-.custom .stick.left {
-  left: -12px;
-  top: 0;
-}
-.custom .stick.right {
-  left: 266px;
-  top: 86px;
-}
-.custom .stick.pressed {
-  border-color: var(--wgp-pressed);
-  box-shadow: 0 0 14px rgba(217, 65, 65, 0.75), inset 0 0 8px rgba(217, 65, 65, 0.45);
-}
-
-/* ---------- D-Pad ---------- */
-.custom .dpad {
-  position: absolute;
-  width: 112px;
-  height: 112px;
-  top: 268px;
-  left: 238px;
-  background: radial-gradient(circle, #aaa79e 0%, #8f8c84 75%);
-  border-radius: 50%;
-  border: 2px solid var(--wgp-border);
-  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.25);
-}
-.custom .face {
-  position: absolute;
-  background: var(--wgp-dpad-bg);
-  border: 1px solid #22211f;
-  transition: all 0.05s ease;
-}
-.custom .face.up,
-.custom .face.down {
-  width: 30px;
-  height: 36px;
-  left: 41px;
-}
-.custom .face.left,
-.custom .face.right {
-  width: 36px;
-  height: 30px;
-  top: 41px;
-}
-.custom .face.up {
-  top: 6px;
-  border-radius: 6px 6px 2px 2px;
-}
-.custom .face.down {
-  bottom: 6px;
-  border-radius: 2px 2px 6px 6px;
-}
-.custom .face.left {
-  left: 6px;
-  border-radius: 6px 2px 2px 6px;
-}
-.custom .face.right {
-  right: 6px;
-  border-radius: 2px 6px 6px 2px;
-}
-.custom .face.pressed {
-  background: var(--wgp-pressed);
-  border-color: #8f2424;
-  box-shadow: 0 0 10px rgba(217, 65, 65, 0.8);
-}
-
-/* ---------- Tombol Aksi (ABXY) ---------- */
-.custom .abxy {
-  position: absolute;
-  width: 146px;
-  height: 146px;
-  top: 158px;
-  left: 472px;
-}
-.custom .button {
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #4d4b47, var(--wgp-btn-bg) 70%);
-  border: 2px solid #242321;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--wgp-btn-text);
-  font-weight: 700;
-  font-size: 18px;
-  box-sizing: border-box;
-  transition: transform 0.05s ease, box-shadow 0.05s ease, background 0.05s ease;
-}
-.custom .button.a {
-  bottom: 0;
-  left: 51px;
-}
-.custom .button.a::after { content: "A"; color: #4ba86a; }
-
-.custom .button.b {
-  right: 0;
-  top: 51px;
-}
-.custom .button.b::after { content: "B"; color: #e05252; }
-
-.custom .button.x {
-  left: 0;
-  top: 51px;
-}
-.custom .button.x::after { content: "X"; color: #5488d6; }
-
-.custom .button.y {
-  top: 0;
-  left: 51px;
-}
-.custom .button.y::after { content: "Y"; color: #e0b341; }
-
-.custom .button.pressed {
-  transform: scale(0.92);
-  background: var(--wgp-pressed);
-  border-color: #8f2424;
-  box-shadow: 0 0 14px rgba(217, 65, 65, 0.85);
-}
-.custom .button.pressed::after {
-  color: #ffffff;
-}
-
-/* ---------- Tombol Select / Back & Start ---------- */
+/* ---------- Back / Start (Angled Pill Buttons) ---------- */
 .custom .arrows {
-  position: absolute;
-  width: 152px;
-  height: 36px;
-  top: 196px;
-  left: 299px;
+    position: absolute;
+    width: 244px;
+    height: 34px;
+    top: 138px;
+    left: 270px;
 }
 .custom .back,
 .custom .start {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #4e4c48;
-  border: 2px solid var(--wgp-border);
-  position: absolute;
-  top: 3px;
-  transition: all 0.05s ease;
+    position: absolute;
+    top: 8px;
+    width: 46px;
+    height: 16px;
+    background: #5f6368;
+    border: 2px solid #484c52;
+    border-radius: 10px;
+    transition: all 0.05s ease;
 }
-.custom .back { left: 10px; }
-.custom .start { right: 10px; }
+.custom .back {
+    left: 4px;
+    transform: rotate(42deg);
+}
+.custom .start {
+    right: 4px;
+    transform: rotate(-42deg);
+}
 .custom .back.pressed,
 .custom .start.pressed {
-  background: var(--wgp-pressed);
-  border-color: #8f2424;
-  box-shadow: 0 0 10px rgba(217, 65, 65, 0.85);
+    background: #5efbe5;
+    border-color: #2bc4af;
+    box-shadow: 0 0 10px rgba(94, 251, 229, 0.9);
 }
 
-/* ---------- Tombol Home / Meta (Tengah) ---------- */
+/* ---------- Tombol Meta / Home (Logo Tengah) ---------- */
 .custom .meta {
-  position: absolute;
-  width: 48px;
-  height: 48px;
-  top: 150px;
-  left: 351px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #5e5c57 0%, #3b3a36 75%);
-  border: 2px solid var(--wgp-led);
-  box-shadow: 0 0 10px rgba(184, 50, 50, 0.45);
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    top: 126px;
+    left: 364px;
+    border-radius: 50%;
+    opacity: 0;
 }
 .custom .meta.pressed {
-  background: var(--wgp-led);
-  box-shadow: 0 0 18px rgba(217, 65, 65, 0.95);
+    opacity: 0.45;
+    background: #5efbe5;
+    box-shadow: 0 0 18px #5efbe5;
 }
 
-/* Indikator Player (P1-P4) */
+/* Sembunyikan quadrant bawaan PS3 */
 .custom .quadrant {
-  position: absolute;
-  top: 256px;
-  left: 355px;
-  width: 40px;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--wgp-led);
-  opacity: 0.9;
-  box-shadow: 0 0 8px rgba(184, 50, 50, 0.65);
+    display: none;
+}
+
+/* ---------- Face Buttons (ABXY - Retro Solid) ---------- */
+.custom .abxy {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: 140px;
+    left: 492px;
+}
+.custom .button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.25), 0 3px 5px rgba(0, 0, 0, 0.25);
+    transition: transform 0.05s ease, filter 0.05s ease, box-shadow 0.05s ease;
+    box-sizing: border-box;
+}
+.custom .y {
+    top: 0;
+    left: 51px;
+    background: #2b4a8c;
+    border: 2px solid #1f3668;
+}
+.custom .y::after { content: "Y"; color: #192b54; }
+
+.custom .b {
+    top: 51px;
+    right: 0;
+    background: #cc332b;
+    border: 2px solid #9e241e;
+}
+.custom .b::after { content: "B"; color: #7a1a15; }
+
+.custom .a {
+    bottom: 0;
+    left: 51px;
+    background: #ebb01c;
+    border: 2px solid #bd8b10;
+}
+.custom .a::after { content: "A"; color: #9c7208; }
+
+.custom .x {
+    top: 51px;
+    left: 0;
+    background: #267d47;
+    border: 2px solid #1b5c34;
+}
+.custom .x::after { content: "X"; color: #144727; }
+
+.custom .button.pressed {
+    transform: scale(0.92);
+    filter: brightness(1.3);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
+}
+.custom .button.pressed::after {
+    color: #ffffff;
+}
+
+/* ---------- Analog Sticks (Xbox Layout: LS Kiri Atas, RS Kanan Bawah) ---------- */
+.custom .sticks {
+    position: absolute;
+    width: 378px;
+    height: 214px;
+    top: 150px;
+    left: 148px;
+}
+.custom .stick {
+    position: absolute;
+    width: 98px;
+    height: 98px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #5b5f65 0%, #5b5f65 44%, #3c3f44 46%, #4e5258 68%, #35383d 100%);
+    border: 4px solid #757980;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.12);
+    box-sizing: border-box;
+}
+.custom .stick.left {
+    top: 0;
+    left: 0;
+}
+.custom .stick.right {
+    top: 116px;
+    left: 280px;
+}
+.custom .stick.pressed {
+    border-color: #5efbe5;
+    box-shadow: 0 0 14px rgba(94, 251, 229, 0.85), inset 0 0 8px rgba(94, 251, 229, 0.45);
+}
+
+/* ---------- D-Pad (Circular Dark Grey) ---------- */
+.custom .dpad {
+    position: absolute;
+    width: 132px;
+    height: 132px;
+    top: 248px;
+    left: 216px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #484c52 0%, #5a5e64 78%, #3e4146 100%);
+    border: 3px solid #6e7278;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.45);
+    box-sizing: border-box;
+}
+.custom .face {
+    position: absolute;
+    background: #5f6368;
+    border: 1px solid #404348;
+    transition: all 0.05s ease;
+}
+.custom .face.up,
+.custom .face.down {
+    width: 34px;
+    height: 44px;
+    left: 46px;
+}
+.custom .face.left,
+.custom .face.right {
+    width: 44px;
+    height: 34px;
+    top: 46px;
+}
+.custom .face.up {
+    top: 10px;
+    border-radius: 6px 6px 0 0;
+}
+.custom .face.down {
+    bottom: 10px;
+    border-radius: 0 0 6px 6px;
+}
+.custom .face.left {
+    left: 10px;
+    border-radius: 6px 0 0 6px;
+}
+.custom .face.right {
+    right: 10px;
+    border-radius: 0 6px 6px 0;
+}
+.custom .face.pressed {
+    background: #5efbe5;
+    border-color: #2bc4af;
+    box-shadow: 0 0 10px rgba(94, 251, 229, 0.9);
+}
+
+.custom.half {
+    margin-top: -296px;
 }
